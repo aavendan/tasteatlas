@@ -8,9 +8,9 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 
-import { type Dish } from '../interface/Dish';
+import Dish from '../interface/Dish';
 
-export default function DishTable( { data } : { data: Dish[] } ) {
+export default function DishTable( { data } : { data: Dish[]} ) {
 
   let [rows, setRows] = useState(Array<Dish>)
 
@@ -29,6 +29,24 @@ export default function DishTable( { data } : { data: Dish[] } ) {
             
             {/* PENDIENTE: Valores a renderizar en cada celda  */}
             
+            <TableCell>
+              {row.country}
+            </TableCell>
+
+            <TableCell>
+              {row.rating}
+            </TableCell>
+
+            <TableCell>
+              {row.iconic}
+            </TableCell>
+
+
+            <TableCell>
+              {row.ingredients}
+            </TableCell>
+
+
           </TableRow>
         ))
       )
@@ -48,10 +66,14 @@ export default function DishTable( { data } : { data: Dish[] } ) {
       <Table aria-label="simple table">
         <TableHead>
           <TableRow>
-            <TableCell>Puesto</TableCell>
+            <TableCell align='center'>Puesto</TableCell>
             <TableCell align='center'>Plato</TableCell>
             
             {/* PENDIENTE: Cabeceras de las columnas  */}
+            <TableCell align='center'>País</TableCell>
+            <TableCell align='center'>Rating</TableCell>
+            <TableCell align='center'>Restaurantes icónicos</TableCell>
+            <TableCell align='center'>Ingredientes</TableCell>
 
           </TableRow>
         </TableHead>
